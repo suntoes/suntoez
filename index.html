@@ -39,9 +39,16 @@
         works:
         <button
             type="button"
+            id="uno"
+        >
+            Online Uno
+        </button>
+        /
+        <button
+            type="button"
             id="sweepstakes"
         >
-            Online Sweepstakes
+            Sweepstakes
         </button>
         /
         <a href="https://dashrd.com/" target="_blank">DashRD</a> /
@@ -55,12 +62,16 @@
         <a href="https://drive.google.com/file/d/1P-QtXUHQew5u_RU5mfLLIT9m3-hi0lVq/view?usp=drive_link" target="_blank">Resume</a>
     </p>
     <script>
-        document
-            .getElementById('sweepstakes')
-            .addEventListener('click', () => {
-                const destination = atob('aHR0cHM6Ly9mb3J0YnV4LmNvbS8=');
-                window.open(destination, '_blank', 'noopener,noreferrer');
+        const destinations = {
+            uno: 'aHR0cHM6Ly91bm9wdnAuY29t',
+            sweepstakes: 'aHR0cHM6Ly9mb3J0YnV4LmNvbS8='
+        };
+    
+        Object.entries(destinations).forEach(([id, url]) => {
+            document.getElementById(id).addEventListener('click', () => {
+                window.open(atob(url), '_blank', 'noopener,noreferrer');
             });
+        });
     </script>
 </body>
  </html>
